@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme { --font-display: "Bebas Neue", sans-serif; --font-body: "Poppins", sans-serif; }
+:root { color-scheme: light; font-family: var(--font-body); background: #fff; color: #1A2A4A; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #fff; color: #1A2A4A; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.grain { background: #fff; }
+.hero-grid { background: #f5f6f8; }
+.hero-reveal { animation: hero-reveal .9s ease-out both; }
+.hero-image { animation: hero-zoom 12s ease-in-out infinite alternate; }
+@keyframes hero-reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-zoom { from { transform: scale(1.02); } to { transform: scale(1.08); } }

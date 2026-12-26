@@ -1,0 +1,15 @@
+import { useState } from 'react'
+import { Camera as Instagram, MapPin, MessageCircle } from 'lucide-react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import ProductCard from './components/ProductCard'
+import CartDrawer from './components/CartDrawer'
+import { products, categories } from './data/products'
+import { CartProvider } from './context/CartContext'
+
+function Store() {
+  const [category, setCategory] = useState('All'); const [cartOpen, setCartOpen] = useState(false)
+  const visible = category === 'All' ? products : products.filter(p => p.category === category)
+  return <div className="grain min-h-screen bg-white"><Navbar onCartOpen={() => setCartOpen(true)} /><Hero /><main id="shop" className="mx-auto max-w-7xl px-4 py-20 sm:px-5 lg:px-10"><div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="mb-3 text-xs font-bold uppercase tracking-[.25em] text-[#FF6B00]">The collection</p><h2 className="font-display text-5xl tracking-wide text-[#1A2A4A] sm:text-6xl">Made for <span className="text-[#1A2A4A]/35">your pace.</span></h2></div><div className="flex flex-wrap gap-2">{categories.map(item => <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${category === item ? 'border-[#1A2A4A] bg-[#1A2A4A] text-white' : 'border-[#cbd0d8] bg-white text-[#1A2A4A]/70 hover:border-[#1A2A4A]'}`}>{item}</button>)}</div></div><div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{visible.map(product => <ProductCard key={product.id} product={product} />)}</div></main><footer id="footer" className="border-t border-[#1A2A4A] bg-[#1A2A4A] text-white"><div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 lg:px-10"><div><p className="font-display text-2xl tracking-widest"><span className="text-[#FF6B00]">SYNDICATE</span> STYLES</p><p className="mt-4 max-w-xs text-sm leading-6 text-white/70">Men's clothing for days that ask a little more of you.</p></div><div><p className="mb-4 text-xs font-bold uppercase tracking-widest text-white/55">Contact</p><a href="https://wa.me/916304954992" className="mb-3 flex items-center gap-2 text-sm text-white/80 hover:text-[#FF6B00]"><MessageCircle size={16} /> +91 63049 54992</a><a href="https://www.instagram.com/streetstyle_mens_wear?knvt=MWYwcHg1MTZiMG0wNQ==" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm text-white/80 hover:text-[#FF6B00]"><Instagram size={16} /> @streetstyle_mens_wear</a></div><div><p className="mb-4 text-xs font-bold uppercase tracking-widest text-white/55">Find us</p><p className="flex items-start gap-2 text-sm leading-6 text-white/80"><MapPin size={16} className="mt-1 shrink-0 text-[#FF6B00]" /> Visakhapatnam,<br />Andhra Pradesh, India</p></div></div><div className="border-t border-white/15 px-5 py-5 text-center text-xs text-white/55">© 2025 Syndicate Styles. Made for men who move.</div></footer><CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} /></div>
+}
+export default function App() { return <CartProvider><Store /></CartProvider> }

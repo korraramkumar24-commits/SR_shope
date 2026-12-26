@@ -1,0 +1,8 @@
+{
+  "name": "sr-styles",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "server": "node server.js", "seed": "node seed.js" },
+  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "lucide-react": "latest", "express": "^5.1.0", "mongoose": "^8.18.0", "cors": "^2.8.5", "dotenv": "^17.2.1" },
+  "devDependencies": { "tailwindcss": "latest", "@tailwindcss/vite": "latest" }
+}
