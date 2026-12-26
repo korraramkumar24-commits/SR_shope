@@ -8,7 +8,7 @@ const orderRoutes = require('./routes/orderRoutes')
 const app = express()
 const port = process.env.PORT || 5000
 
-app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(cors())
 app.use(express.json())
 app.get('/api/health', (req, res) => res.json({ success: true, service: 'SR Styles API' }))
 app.use('/api/products', productRoutes)
